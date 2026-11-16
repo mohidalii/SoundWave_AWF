@@ -1,0 +1,19 @@
+/* The box around the whole card */
+.song-card {
+  background-color: #222;
+  color: #00B7FF;
+  padding: 16px;
+  border-radius: 8px;
+  width: 250px;
+}
+
+/* song title */
+.song-card h3 {
+  margin: 0;
+}
+
+/* artist and duration text */
+.song-card p {
+  margin: 4px 0 0 0;
+  color: lightgray;
+}
