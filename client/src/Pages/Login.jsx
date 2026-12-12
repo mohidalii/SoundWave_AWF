@@ -1,26 +1,66 @@
 // import './Login.css'
+import { useState, useEffect } from 'react';
+
 
 function Login() {
-  return (
-    <div className="Login">
+    const [identifier, setIdentifier] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
 
-        <h1>SoundWave</h1>
-        <h2>Log in to continue</h2>
+    useEffect(() => {
+        document.title = 'SoundWave|Log in';
+    }, []);
 
-        <form id="loginForm" action="/api/auth/login" method="POST" noValidate>
-        <label htmlFor="identifier">Email or username</label>
-        <input type="text" id="identifier" name="identifier" autoComplete="username" placeholder="Email or username" required />
+     async function handleSubmit(e) {
+        e.preventDefault(); // stop the page reload
+        setError('');
 
-        <label htmlFor="password">Password</label>
-        <input type="password" id="password" name="password" autoComplete="current-password" placeholder="Password" required />
+        if (!identifier.trim() || !password) {
+            setError('Please fill in both fields.');
+            return;
+        }
 
-        <p id="errorMessage" role="alert" hidden></p>
+        try {
+        const res = await fetch('http://localhost:5000/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identifier, password }),
+        });
+        
+        const data = await res.json();
 
-        <button type="submit">Log in</button>
-        </form>
+        if (!res.ok) {
+            setError(data.error || 'Login failed.');
+            return;
+        }
 
-        <p>Don't have an account? <a href="/signup">Sign up</a></p>    
-    </div>
+        // later: save the token and redirect
+        console.log('Logged in', data);
+        } catch {
+            setError('Could not reach the server.');
+        }
+    }
+
+    return (
+        <div className="Login">
+
+            <h1>SoundWave</h1>
+            <h2>Log in to continue</h2>
+
+            <form id="loginForm" onSubmit={handleSubmit} noValidate>
+                <label htmlFor="identifier">Email or username</label>
+                <input type="text" id="identifier" name="identifier" autoComplete="username" placeholder="Email or username" value={identifier} onChange={(e) => setIdentifier(e.target.value)} required />
+
+                <label htmlFor="password">Password</label>
+                <input type="password" id="password" name="password" autoComplete="current-password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+
+                {error && <p role="alert">{error}</p>}
+
+                <button type="submit">Log in</button>
+            </form> 
+
+            <p>Don't have an account? <a href="/signup">Sign up</a></p>    
+        </div>
   )
 };
 
