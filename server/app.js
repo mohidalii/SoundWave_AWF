@@ -15,7 +15,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get('/test', async (req, res) => {
+// route to text server connection works 
+app.get('/testdb', async (req, res) => {
   try {
     const pool = await connectionCheck;
     const result = await pool.request().query('SELECT COUNT(*) AS songs FROM songs');
