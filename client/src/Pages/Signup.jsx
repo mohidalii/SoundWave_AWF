@@ -1,5 +1,86 @@
+import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Signup() {
+
+    const navigate = useNavigate();
+    const [form, setForm] = useState({
+        username: '',
+        email: '',
+        displayName: '',
+        password: '',
+        confirmPassword: '',
+    });
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        document.title = 'SoundWave | Sign up';
+    }, []);
+
+    function handleChange(e) {
+        setForm({ ...form, [e.target.name]: e.target.value });
+    }
+
+    // validation rules
+    function validate() {
+        const { username, email, password, confirmPassword } = form;
+        if (!username.trim() || !email.trim() || !password) {
+            return 'Username, email and password are required.';
+        }
+        if (username.length < 3 || username.length > 50){
+            return 'Username must be 3 to 50 characters.';
+        } 
+        if (!/^\S+@\S+\.\S+$/.test(email)){
+            return 'Please enter a valid email.';
+        } 
+        if (password.length < 8){
+            return 'Password must be at least 8 characters.';
+        } 
+        if (password !== confirmPassword){
+            return 'Passwords do not match.';
+        } 
+        return '';
+    }
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+        setError('');
+
+        const problem = validate();
+        if (problem) {
+        setError(problem);
+        return;
+        }
+
+        setLoading(true);
+        try {
+        const res = await fetch('http://localhost:5000/api/auth/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+            username: form.username.trim(),
+            email: form.email.trim(),
+            displayName: form.displayName.trim() || undefined,
+            password: form.password,
+            }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+            setError(data.error || 'Sign up failed.');
+            return;
+        }
+
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        navigate('/');
+        } catch {
+        setError('Could not reach the server.');
+        } finally {
+        setLoading(false);
+        }
+    }
 
     return (
     <div className="Signup">

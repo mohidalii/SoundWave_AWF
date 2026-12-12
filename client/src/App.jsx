@@ -1,8 +1,8 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useState } from 'react'
 
-import Login from './components/Login.jsx';
-import Signup from './components/Signup.jsx';
+import Login from './Pages/Login.jsx';
+import Signup from './Pages/Signup.jsx';
 
 function App() {
 
