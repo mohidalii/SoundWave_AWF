@@ -1,11 +1,13 @@
 // import './Login.css'
 import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
 
 function Login() {
     const [identifier, setIdentifier] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const navigate = useNavigate();
 
     useEffect(() => {
         document.title = 'SoundWave|Log in';
@@ -34,8 +36,10 @@ function Login() {
             return;
         }
 
-        // later: save the token and redirect
-        console.log('Logged in', data);
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        navigate('/');
+
         } catch {
             setError('Could not reach the server.');
         }
@@ -59,7 +63,7 @@ function Login() {
                 <button type="submit">Log in</button>
             </form> 
 
-            <p>Don't have an account? <a href="/signup">Sign up</a></p>    
+            <p>Don't have an account? <Link to="/signup">Sign up</Link></p>    
         </div>
   )
 };
