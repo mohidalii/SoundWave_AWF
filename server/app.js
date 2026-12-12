@@ -15,7 +15,7 @@ import authRoutes from './routes/authRoutes.js';
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(' ', authRoutes);
+app.use('/', authRoutes);
 
 // route to text server connection works 
 app.get('/testdb', async (req, res) => {

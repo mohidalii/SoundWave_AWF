@@ -55,7 +55,7 @@ function Signup() {
 
         setLoading(true);
         try {
-        const res = await fetch('http://localhost:5000/api/auth/signup', {
+        const res = await fetch('http://localhost:5000/signup', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -75,8 +75,9 @@ function Signup() {
         localStorage.setItem('token', data.token);
         localStorage.setItem('user', JSON.stringify(data.user));
         navigate('/');
-        } catch {
-        setError('Could not reach the server.');
+        } catch(err) {
+            console.error('Signup request failed:', err);
+            setError('Could not reach the server.');
         } finally {
         setLoading(false);
         }

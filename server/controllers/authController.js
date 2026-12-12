@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { findByIdentifier, createUser } from '../models/userModel.js';
+import { findUser, createUser } from '../models/userModel.js';
 
 function signToken(user) {
   return jwt.sign(
