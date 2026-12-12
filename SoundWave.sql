@@ -7,6 +7,13 @@
 * This collection of sql commands are used in the backend of the SoundWave server
 */
 
+/*CREATE LOGIN Sounder WITH PASSWORD = 'Webber';*/
+
+IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'Sounder')
+    CREATE LOGIN Sounder WITH PASSWORD = 'Webber', CHECK_POLICY = OFF;
+GO
+
+GO
 CREATE DATABASE SoundWave;
 GO
 USE SoundWave;
@@ -31,7 +38,7 @@ CREATE TABLE artists (
 
 CREATE TABLE genres (
     GenreID INT IDENTITY(1,1) CONSTRAINT PK_genres PRIMARY KEY,
-    genreName  NOT NULL CONSTRAINT UQ_genres_name UNIQUE
+    genreName NVARCHAR(50) NOT NULL CONSTRAINT UQ_genres_name UNIQUE
 );
 
 CREATE TABLE albums (
@@ -50,7 +57,8 @@ CREATE TABLE songs (
     title NVARCHAR(200) NOT NULL,
     duration_sec INT NOT NULL CONSTRAINT CK_songs_duration CHECK (duration_sec > 0),
     audio_url NVARCHAR(500)  NOT NULL,    
-    CONSTRAINT UQ_songs_album_track UNIQUE (albumID)
+    track_number INT NOT NULL,
+    CONSTRAINT UQ_songs_album_track UNIQUE (albumID, track_number)
 );
 
 CREATE TABLE playlists (
@@ -91,3 +99,9 @@ CREATE TABLE play_history (
     songID BIGINT NOT NULL CONSTRAINT FK_ph_song REFERENCES songs(SongID) ON DELETE CASCADE,
     played_at DATETIME2 NOT NULL CONSTRAINT DF_ph_played DEFAULT SYSUTCDATETIME()
 );
+
+CREATE USER Sounder FOR LOGIN Sounder;
+GO
+ALTER ROLE db_datareader ADD MEMBER Sounder;
+ALTER ROLE db_datawriter ADD MEMBER Sounder;
+GO
