@@ -1,69 +1,72 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import Navbar from '../components/navbar.jsx';
 import './Profile.css';
 
 function Profile() {
-    let user = null;
+    let user = {};
 
     try {
-        user = JSON.parse(localStorage.getItem('user'));
+        user = JSON.parse(localStorage.getItem('user')) || {};
     } catch {
-        user = null;
+        user = {};
     }
+
+    const username = user.username || 'Unknown';
+    const displayName = user.displayName || username;
+    const email = user.email || 'Not available';
+    const initial = displayName.charAt(0).toUpperCase();
 
     useEffect(() => {
         document.title = 'SoundWave | Profile';
     }, []);
 
     return (
-        <>
+        <div className="sw-profile-page">
             <Navbar />
 
-            <div className="sw-profile">
-                {user ? (
-                    <>
-                        <div className="sw-profile-header">
-                            <div className="sw-profile-avatar">
-                                {(user.displayName || user.username || 'U')
-                                    .charAt(0).toUpperCase()}
-                            </div>
+            <main className="sw-profile-container">
+                <h1>Your Profile</h1>
 
-                            <div>
-                                <p>Profile</p>
-                                <h1>{user.displayName || user.username}</h1>
-                                <p>@{user.username}</p>
-                            </div>
-                        </div>
+                <p className="sw-profile-subtitle">
+                    View your SoundWave account information.
+                </p>
 
-                        <div className="sw-profile-details">
-                            <h2>Account Information</h2>
-
-                            <div className="sw-profile-field">
-                                <label>Username</label>
-                                <p>{user.username}</p>
-                            </div>
-
-                            <div className="sw-profile-field">
-                                <label>Display Name</label>
-                                <p>{user.displayName || user.username}</p>
-                            </div>
-
-                            <div className="sw-profile-field">
-                                <label>Email</label>
-                                <p>{user.email}</p>
-                            </div>
-                        </div>
-                    </>
-                ) : (
-                    <div className="sw-profile-details">
-                        <h2>You are not logged in</h2>
-                        <p>Please log in to view your profile.</p>
-                        <Link to="/login">Log in</Link>
+                <section className="sw-profile-header">
+                    <div className="sw-profile-avatar">
+                        {initial}
                     </div>
-                )}
-            </div>
-        </>
+
+                    <div className="sw-profile-details">
+                        <span className="sw-profile-label">
+                            Profile
+                        </span>
+
+                        <h2>{displayName}</h2>
+
+                        <p>@{username}</p>
+                    </div>
+                </section>
+
+                <section className="sw-account-card">
+                    <h2>Account Information</h2>
+
+                    <div className="sw-account-row">
+                        <span>Username</span>
+                        <p>{username}</p>
+                    </div>
+
+                    <div className="sw-account-row">
+                        <span>Display Name</span>
+                        <p>{displayName}</p>
+                    </div>
+
+                    <div className="sw-account-row">
+                        <span>Email</span>
+                        <p>{email}</p>
+                    </div>
+                </section>
+            </main>
+        </div>
     );
 }
 

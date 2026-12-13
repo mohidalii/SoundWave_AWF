@@ -1,19 +1,95 @@
-/* The box around the whole card */
-.song-card {
-  background-color: #222;
-  color: #00B7FF;
-  padding: 16px;
-  border-radius: 8px;
-  width: 250px;
+.sw-song-card {
+    background-color: #202020;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 15px;
+    color: white;
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+    transition: background-color 0.2s;
 }
 
-/* song title */
-.song-card h3 {
-  margin: 0;
+.sw-song-card:hover {
+    background-color: #303030;
 }
 
-/* artist and duration text */
-.song-card p {
-  margin: 4px 0 0 0;
-  color: lightgray;
+.sw-card-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #404040;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    color: white;
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+}
+
+.sw-card-play {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 42px;
+    height: 42px;
+    background-color: #1ed760;
+    color: black;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.sw-card-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.sw-card-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.sw-song-card h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.sw-song-card p {
+    color: #b3b3b3;
+    font-size: 14px;
+    margin: 0;
+}
+
+.sw-selected-song {
+    border-color: #1ed760;
+}
+
+.sw-favourite-button {
+    background: none;
+    border: none;
+    color: #b3b3b3;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 4px;
+    flex-shrink: 0;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.sw-favourite-button:hover {
+    color: #1ed760;
+    transform: scale(1.1);
+}
+
+.sw-favourite-active {
+    color: #1ed760;
 }

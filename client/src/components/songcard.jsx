@@ -1,16 +1,55 @@
-// songcard css file
-import './SongCard.css'
+import './songcard.css';
 
-// placeholder title, artist and duration
-function SongCard({ title, artist, duration }) {
-  return (
-    <div className="song-card">
-      <h3>{title}</h3>
-      <p>{artist}</p>
-      <p>{duration}</p>
-    </div>
-  )
+function Songcard({
+    song,
+    onSelect,
+    isSelected,
+    isFavourite,
+    onToggleFavourite
+}) {
+    return (
+        <div
+            className={`sw-song-card ${
+                isSelected ? 'sw-selected-song' : ''
+            }`}
+        >
+            <button
+                className="sw-card-cover"
+                onClick={() => onSelect(song)}
+                aria-label={`Select ${song.title}`}
+            >
+                <span>♫</span>
+                <span className="sw-card-play">▶</span>
+            </button>
+
+            <div className="sw-card-details">
+                <div className="sw-card-text">
+                    <h3>{song.title}</h3>
+                    <p>{song.artist}</p>
+                </div>
+
+                <button
+                    className={`sw-favourite-button ${
+                        isFavourite ? 'sw-favourite-active' : ''
+                    }`}
+                    onClick={() => onToggleFavourite(song.id)}
+                    aria-label={
+                        isFavourite
+                            ? 'Remove from favourites'
+                            : 'Add to favourites'
+                    }
+                    aria-pressed={isFavourite}
+                    title={
+                        isFavourite
+                            ? 'Remove from favourites'
+                            : 'Add to favourites'
+                    }
+                >
+                    {isFavourite ? '♥' : '♡'}
+                </button>
+            </div>
+        </div>
+    );
 }
 
-// This lets other files import SongCard
-export default SongCard
+export default Songcard;
