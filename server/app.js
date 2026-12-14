@@ -32,5 +32,18 @@ app.get('/testdb', async (req, res) => {
   }
 });
 
+// serve the built React site (created by "npm run build:azure" in the client folder)
+const clientFolder = fileURLToPath(new URL('./public/', import.meta.url));
+app.use(express.static(clientFolder));
+
+// Any other GET request (e.g. /login, /upload) returns the React app,
+// so React Router can show the right page, even after a refresh.
+app.use((req, res, next) => {
+  if (req.method !== 'GET') {
+    return next();
+  }
+  res.sendFile(fileURLToPath(new URL('./public/index.html', import.meta.url)));
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
