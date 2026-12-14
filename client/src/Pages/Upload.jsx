@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Navbar from '../components/navbar.jsx';
 import './Upload.css';
+import { API_URL } from '../config.js';
 
 function Upload() {
     const [title, setTitle] = useState('');
@@ -140,7 +141,7 @@ function Upload() {
         }
 
         try {
-            const res = await fetch('http://localhost:5000/songs', {
+            const res = await fetch(API_URL + '/songs', {
                 method: 'POST',
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`

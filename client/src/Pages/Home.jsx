@@ -3,6 +3,7 @@ import { useOutletContext } from 'react-router-dom';
 import Navbar from '../components/navbar.jsx';
 import Songcard from '../components/songcard.jsx';
 import './Home.css';
+import { API_URL } from '../config.js';
 
 function Home() {
     const { selectedSong, setSelectedSong, favourites, toggleFavourite } = useOutletContext();
@@ -12,7 +13,7 @@ function Home() {
     useEffect(() => {
     async function loadSongs() {
         try {
-            const res = await fetch('http://localhost:5000/songs', {
+            const res = await fetch(API_URL + '/songs', {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`
                 }
@@ -29,8 +30,8 @@ function Home() {
                 id: Number(song.id),
                 title: song.title,
                 artist: song.artist,
-                url: 'http://localhost:5000' + song.url,
-                cover: song.cover ? 'http://localhost:5000' + song.cover : ''
+                url: API_URL + song.url,
+                cover: song.cover ? API_URL + song.cover : ''
             }));
 
             setSongs(loadedSongs);
