@@ -22,6 +22,14 @@
     font-size: 24px;
     font-weight: bold;
     text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sw-logo img {
+    width: 24px;
+    height: 24px;
 }
 
 .sw-menu-button {

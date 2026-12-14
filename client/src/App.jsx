@@ -6,6 +6,7 @@ import Profile from './Pages/Profile.jsx';
 import Home from './Pages/Home.jsx';
 import Upload from './Pages/Upload.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import PlayerLayout from './components/playerLayout.jsx';
 
 function App() {
     return (
@@ -21,31 +22,15 @@ function App() {
             />
 
             <Route
-                path="/"
                 element={
                     <ProtectedRoute>
-                        <Home />
+                        <PlayerLayout />
                     </ProtectedRoute>
-                }
-            />
-
-            <Route
-                path="/profile"
-                element={
-                    <ProtectedRoute>
-                        <Profile />
-                    </ProtectedRoute>
-                }
-            />
-
-            <Route
-                path="/upload"
-                element={
-                    <ProtectedRoute>
-                        <Upload />
-                    </ProtectedRoute>
-                }
-            />
+                }>
+                <Route path="/" element={<Home />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/upload" element={<Upload />} />
+            </Route>
 
             <Route
                 path="*"

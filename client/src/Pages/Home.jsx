@@ -1,50 +1,13 @@
 import { useState, useEffect } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import Navbar from '../components/navbar.jsx';
-import Playbar from '../components/playbar.jsx';
 import Songcard from '../components/songcard.jsx';
 import './Home.css';
 
-function getFavouriteStorageKey() {
-    try {
-        const user = JSON.parse(localStorage.getItem('user'));
-
-        return `soundwave-favourites-${
-            user?.id ?? user?.username ?? 'guest'
-        }`;
-    } catch {
-        return 'soundwave-favourites-guest';
-    }
-}
-
 function Home() {
-    const [selectedSong, setSelectedSong] = useState(null);
+    const { selectedSong, setSelectedSong, favourites, toggleFavourite } = useOutletContext();
     const [searchQuery, setSearchQuery] = useState('');
     const [songs, setSongs] = useState([]);
-
-    const [storageKey] = useState(getFavouriteStorageKey);
-
-    const [favourites, setFavourites] = useState(() => {
-        try {
-            const saved = JSON.parse(
-                localStorage.getItem(storageKey)
-            );
-
-            return Array.isArray(saved) ? saved : [];
-        } catch {
-            return [];
-        }
-    });
-
-    useEffect(() => {
-        document.title = 'SoundWave | Home';
-    }, []);
-
-    useEffect(() => {
-        localStorage.setItem(
-            storageKey,
-            JSON.stringify(favourites)
-        );
-    }, [favourites, storageKey]);
 
     useEffect(() => {
     async function loadSongs() {
@@ -78,16 +41,6 @@ function Home() {
 
     loadSongs();
     }, []);
-    
-    function toggleFavourite(songId) {
-        setFavourites((previous) => {
-            if (previous.includes(songId)) {
-                return previous.filter((id) => id !== songId);
-            }
-
-            return [...previous, songId];
-        });
-    }
 
     const searchWords = searchQuery
     .toLowerCase()
@@ -221,10 +174,7 @@ function Home() {
                     </section>
                 )}
             </main>
-
-            <Playbar song={selectedSong} />
         </div>
     );
 }
-
 export default Home;

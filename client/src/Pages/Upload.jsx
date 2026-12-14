@@ -7,6 +7,7 @@ function Upload() {
     const [artist, setArtist] = useState('');
     const [genre, setGenre] = useState('');
     const [audioFile, setAudioFile] = useState(null);
+    const [releaseDate, setReleaseDate] = useState('');
     const [previewUrl, setPreviewUrl] = useState('');
     const [errors, setErrors] = useState({});
     const [success, setSuccess] = useState('');
@@ -225,6 +226,16 @@ function Upload() {
                                 {errors.title}
                             </span>
                         )}
+                    </div>
+
+                    <div className="sw-upload-field">
+                        <label htmlFor="release-date">Release Date</label>
+                        <input
+                            id="release-date"
+                            type="date"
+                            value={releaseDate}
+                            onChange={(event) => setReleaseDate(event.target.value)}
+                        />
                     </div>
 
                     <div className="sw-upload-field">

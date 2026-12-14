@@ -326,3 +326,7 @@ body:has(.sw-upload-page) {
         padding: 15px;
     }
 }
+
+.sw-upload-page {
+    padding-bottom: 130px;
+}

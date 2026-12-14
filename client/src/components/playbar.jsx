@@ -87,6 +87,8 @@ function Playbar({ song }) {
                     event.currentTarget.preservesPitch = false;
                     setDuration(event.currentTarget.duration);
                     event.currentTarget.volume = volume / 100;
+                    event.currentTarget.playbackRate = 1;
+                    setSpeed(1);
                 }}
                 onEmptied={() => {
                     setCurrentTime(0);

@@ -25,6 +25,7 @@ function Navbar() {
                 </button>
 
                 <Link to="/" className="sw-logo">
+                    <img src="/logo.png" alt="photo is missing" />
                     SoundWave
                 </Link>
             </div>
