@@ -1,0 +1,147 @@
+body:has(.Login),
+body:has(.Signup) {
+    display: block;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+#root:has(.Login),
+#root:has(.Signup) {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.Login,
+.Signup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #16171b;
+    color: white;
+    box-sizing: border-box;
+}
+
+.Login h1,
+.Signup h1 {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    margin: 0 0 10px;
+}
+
+.Login h2,
+.Signup h2 {
+    font-size: 16px;
+    font-weight: normal;
+    color: #b3b3b3;
+    margin: 0 0 30px;
+}
+
+.Login form,
+.Signup form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    background-color: #202020;
+    border-radius: 12px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.Login label,
+.Signup label {
+    font-size: 14px;
+}
+
+.Login input,
+.Signup input {
+    width: 100%;
+    background-color: #252525;
+    border: 1px solid #404040;
+    border-radius: 25px;
+    padding: 14px 20px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.Login input::placeholder,
+.Signup input::placeholder {
+    color: #b3b3b3;
+}
+
+.Login input:focus,
+.Signup input:focus {
+    border-color: #1ed760;
+}
+
+.Login button,
+.Signup button {
+    background-color: #1ed760;
+    color: black;
+    border: none;
+    border-radius: 20px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.Login button:hover,
+.Signup button:hover {
+    background-color: #1fdf64;
+}
+
+.Login p,
+.Signup p {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #b3b3b3;
+}
+
+.Login a,
+.Signup a {
+    color: #1ed760;
+}
+
+.Login [role="alert"],
+.Signup [role="alert"] {
+    margin: 0;
+    color: #ff6b6b;
+}
+
+@media (max-width: 700px) {
+    .Login,
+    .Signup {
+        padding: 20px;
+    }
+
+    .Login h1,
+    .Signup h1 {
+        font-size: 26px;
+    }
+
+    .Login form,
+    .Signup form {
+        padding: 20px;
+    }
+
+    .Login input,
+    .Signup input {
+        font-size: 14px;
+    }
+}
