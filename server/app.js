@@ -11,11 +11,15 @@ import express from 'express';
 import cors from 'cors';
 import { connectionCheck } from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
+import songRoutes from './routes/songRoutes.js';
+import { fileURLToPath } from 'url';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use('/', authRoutes);
+app.use('/', songRoutes);
+app.use('/uploads', express.static(fileURLToPath(new URL('./uploads/', import.meta.url))));
 
 // route to text server connection works 
 app.get('/testdb', async (req, res) => {

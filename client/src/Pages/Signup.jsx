@@ -34,7 +34,7 @@ function Signup() {
         if (!/^\S+@\S+\.\S+$/.test(email)){
             return 'Please enter a valid email.';
         } 
-        if (password.length < 8){
+        if (password.trim().length < 8){
             return 'Password must be at least 8 characters.';
         } 
         if (password !== confirmPassword){

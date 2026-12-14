@@ -61,8 +61,11 @@ export async function signup(req, res) {
     if (email.length > 255 || !/^\S+@\S+\.\S+$/.test(email)) {
       return res.status(400).json({ error: 'Please enter a valid email.' });
     }
-    if (password.length < 8 || password.length > 72) {
-      return res.status(400).json({ error: 'Password must be 8 to 72 characters.' });
+    if (password.trim().length < 8 ) {
+      return res.status(400).json({ error: 'Password must be atleast 8 characters.' });
+    }
+    if (new TextEncoder().encode(password).length > 72){
+      return 'Password is too long.';
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
@@ -70,7 +73,7 @@ export async function signup(req, res) {
 
     res.status(201).json({ token: signToken(user), user: publicUser(user) });
   } catch (err) {
-    // check if email is already in use 
+    // checks if email is already in use 
     if (err.number === 2627 || err.number === 2601) {
       const field = /UQ_users_email/i.test(err.message) ? 'email' : 'username';
       return res.status(409).json({ error: `That ${field} is already in use.` });
