@@ -16,7 +16,7 @@ const config = {
   database: process.env.DB_NAME,
   port: Number(process.env.DB_PORT) || 1433,
   options: {
-    encrypt: false,
+    encrypt: process.env.DB_ENCRYPT === 'true', 
     trustServerCertificate: true,
   },
   pool: { max: 10, min: 0, idleTimeoutMillis: 30000 },
