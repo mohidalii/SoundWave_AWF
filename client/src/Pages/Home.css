@@ -131,7 +131,7 @@ body:has(.sw-home-page) {
 
 .sw-home-page .sw-song-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 220px));
+    grid-template-columns: repeat(auto-fill, minmax(180px, 220px));
     justify-content: start;
     align-items: start;
     gap: 20px;

@@ -113,6 +113,10 @@ function Upload() {
             newErrors.audioFile = 'Please select an MP3/WAV file.';
         }
 
+        if (!releaseDate){
+            newErrors.releaseDate = 'Please set date of release.';
+        }
+
         setErrors(newErrors);
 
         return Object.keys(newErrors).length === 0;
@@ -229,13 +233,19 @@ function Upload() {
                     </div>
 
                     <div className="sw-upload-field">
-                        <label htmlFor="release-date">Release Date</label>
+                        <label htmlFor="release-date">Release Date *</label>
                         <input
                             id="release-date"
                             type="date"
                             value={releaseDate}
                             onChange={(event) => setReleaseDate(event.target.value)}
                         />
+
+                        {errors.releaseDate && (
+                            <span className="sw-upload-error">
+                                {errors.releaseDate}
+                            </span>
+                        )}
                     </div>
 
                     <div className="sw-upload-field">
