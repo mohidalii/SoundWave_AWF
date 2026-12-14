@@ -45,5 +45,9 @@ app.use((req, res, next) => {
   res.sendFile(fileURLToPath(new URL('./public/index.html', import.meta.url)));
 });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+if(process.env.NODE_ENV !== 'test') {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+}
+
+export default app;

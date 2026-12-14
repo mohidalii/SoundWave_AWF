@@ -65,7 +65,7 @@ export async function signup(req, res) {
       return res.status(400).json({ error: 'Password must be atleast 8 characters.' });
     }
     if (new TextEncoder().encode(password).length > 72){
-      return 'Password is too long.';
+      return res.status(400).json({ error: 'Password is too long.' });
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
