@@ -1,7 +1,7 @@
 /*
 * FILE : SoundWave.sql
 * PROJECT : Final Project backend
-* PROGRAMMER : Precious Orewen, Mohid ali, che ping che, najaf ali
+* PROGRAMMER : Precious Orewen, Mohid ali, che ping chien, najaf ali
 * FIRST VERSION : 2026-11-08
 * DESCRIPTION :
 * This collection of sql commands are used in the backend of the SoundWave server
