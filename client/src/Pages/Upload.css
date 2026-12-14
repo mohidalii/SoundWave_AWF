@@ -151,6 +151,11 @@ body:has(.sw-upload-page) {
     box-sizing: border-box;
 }
 
+.sw-file-area.sw-file-dragging {
+    background-color: #3a3a3a;
+    border-color: #1ed760;
+}
+
 .sw-file-icon {
     font-size: 45px;
     color: #b3b3b3;

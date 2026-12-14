@@ -3,11 +3,13 @@ import './playbar.css';
 
 function Playbar({ song }) {
     const audioRef = useRef(null);
+    const coverDialogRef = useRef(null);
 
     const [isPlaying, setIsPlaying] = useState(false);
     const [volume, setVolume] = useState(70);
     const [currentTime, setCurrentTime] = useState(0);
     const [duration, setDuration] = useState(0);
+    const [speed, setSpeed] = useState(1);
 
     async function togglePlay() {
         const audio = audioRef.current;
@@ -32,6 +34,22 @@ function Playbar({ song }) {
         if (audioRef.current) {
             audioRef.current.volume = value / 100;
         }
+    }
+
+    function changeSpeed(event) {
+    const value = Number(event.target.value);
+    setSpeed(value);
+
+    if (audioRef.current) {
+        audioRef.current.playbackRate = value;
+        }
+    }
+
+    function changeSpeed(event) {
+    const value = Number(event.target.value);
+    setSpeed(value);
+    audioRef.current.preservesPitch = false;
+    audioRef.current.playbackRate = value;
     }
 
     function changeProgress(event) {
@@ -65,6 +83,8 @@ function Playbar({ song }) {
                     setCurrentTime(event.currentTarget.currentTime)
                 }
                 onLoadedMetadata={(event) => {
+                    event.currentTarget.playbackRate = speed;
+                    event.currentTarget.preservesPitch = false;
                     setDuration(event.currentTarget.duration);
                     event.currentTarget.volume = volume / 100;
                 }}
@@ -75,13 +95,19 @@ function Playbar({ song }) {
                 }}
             />
 
-            <div className="sw-song-info">
-                {song?.cover ? (
-                    <img src={song.cover} alt="" className="sw-song-cover" />
-                ) : (
-                    <div className="sw-song-cover">♫</div>
-                )}
-
+                        <div className="sw-song-info">
+                <button
+                    className="sw-cover-button"
+                    onClick={() => coverDialogRef.current.showModal()}
+                    disabled={!song?.cover}
+                    aria-label="Open cover image"
+                >
+                    {song?.cover ? (
+                        <img src={song.cover} alt="" className="sw-song-cover" />
+                    ) : (
+                        <div className="sw-song-cover">♫</div>
+                    )}
+                </button>
                 <div>
                     <strong>
                         {song?.title || 'No song selected'}
@@ -131,6 +157,18 @@ function Playbar({ song }) {
             </div>
 
             <div className="sw-volume-control">
+
+                <span>{speed.toFixed(2)}x</span>
+                <input
+                    type="range"
+                    min="0.5"
+                    max="2"
+                    step="0.01"
+                    value={speed}
+                    onChange={changeSpeed}
+                    aria-label="Playback speed"
+                />
+
                 <span>🔊</span>
 
                 <input
@@ -144,6 +182,19 @@ function Playbar({ song }) {
 
                 <span>{volume}%</span>
             </div>
+            <dialog
+                ref={coverDialogRef}
+                className="sw-cover-dialog"
+                onClick={(event) => {
+                    if (event.target.tagName !== 'IMG') {
+                        coverDialogRef.current.close();
+                    }
+                }}
+            >
+                {song?.cover && (
+                    <img src={song.cover} alt={`Cover of ${song.title}`} />
+                )}
+            </dialog>
         </footer>
     );
 }

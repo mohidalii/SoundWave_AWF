@@ -13,6 +13,7 @@ function Upload() {
     const [duration, setDuration] = useState(0);
     const [cover, setCover] = useState(null);
     const coverInputRef = useRef(null);
+    const [isDragging, setIsDragging] = useState(false);
 
     const fileInputRef = useRef(null);
 
@@ -79,6 +80,13 @@ function Upload() {
         }
 
         setAudioFile(file);
+    }
+
+    function handleDrop(event) {
+    event.preventDefault();
+    setIsDragging(false);
+    fileInputRef.current.files = event.dataTransfer.files;
+    handleFileChange({ target: fileInputRef.current });
     }
 
     function validateForm() {
@@ -278,14 +286,26 @@ function Upload() {
                             Audio File *
                         </label>
 
-                        <div className="sw-file-area">
-                            <span className="sw-file-icon">♫</span>
+                        <div
+                            className={`sw-file-area ${isDragging ? 'sw-file-dragging' : ''}`}
+                            onDragOver={(event) => {
+                                event.preventDefault();
+                                setIsDragging(true);
+                            }}
+                            onDragLeave={(event) => {
+                                if (!event.currentTarget.contains(event.relatedTarget)) {
+                                    setIsDragging(false);
+                                }
+                            }}
+                            onDrop={handleDrop}
+                        >
+                        <span className="sw-file-icon">♫</span>
 
-                            <h3>Select your music file</h3>
+                        <h3>Select your music file</h3>
 
-                            <p>MP3/WAV format. Maximum 20 MB.</p>
+                        <p>MP3/WAV format. Maximum 20 MB.</p>
 
-                            <input
+                        <input
                                 id="audio-file"
                                 ref={fileInputRef}
                                 type="file"
