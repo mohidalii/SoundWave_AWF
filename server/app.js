@@ -15,6 +15,9 @@ import songRoutes from './routes/songRoutes.js';
 import { fileURLToPath } from 'url';
 
 const app = express();
+// Azure puts a proxy in front of the app; trust it so req.ip is the real user's IP
+// (needed by the login rate limit)
+app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json());
 app.use('/', authRoutes);

@@ -1,7 +1,7 @@
 /*
 * FILE : songs.test.js
 * PROJECT : Final Project backend
-* PROGRAMMER : Precious Orewen, Mohid ali, che ping che, najaf ali
+* PROGRAMMER : Precious Orewen, Mohid ali, che ping chien, najaf ali
 * FIRST VERSION : 2026-12-14
 * DESCRIPTION :
 * Automated API tests for listing songs and uploading a song.
