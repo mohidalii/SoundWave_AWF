@@ -1,4 +1,4 @@
-// import './Login.css'
+import './Login.css'
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { API_URL } from '../config.js';
@@ -47,6 +47,8 @@ function Login() {
 
     return (
         <div className="Login">
+
+            <img src="/logo.png" alt="" width="64" height="64" />
 
             <h1>SoundWave</h1>
             <h2>Log in to continue</h2>
