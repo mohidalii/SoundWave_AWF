@@ -11,7 +11,7 @@
 import { useState, useEffect } from 'react';
 import { API_URL } from '../config.js';
 import { GENRES } from '../genres.js';
-import './editSongDialog.css';
+import './EditSongDialog.css';
 
 function EditSongDialog({ song, onClose, onSaved }) {
     const [title, setTitle] = useState(song.title);

@@ -106,5 +106,3 @@ GO
 ALTER ROLE db_datareader ADD MEMBER Sounder;
 ALTER ROLE db_datawriter ADD MEMBER Sounder;
 GO
-
-SELECT title, uploadedBy FROM songs;
