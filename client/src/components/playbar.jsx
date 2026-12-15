@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import './playbar.css';
 
 function Playbar({ song }) {
@@ -10,6 +10,18 @@ function Playbar({ song }) {
     const [currentTime, setCurrentTime] = useState(0);
     const [duration, setDuration] = useState(0);
     const [speed, setSpeed] = useState(1);
+
+    // When the song is cleared (it was deleted), stop the audio.
+    // Removing the src alone does not stop an <audio> that is already playing.
+    useEffect(() => {
+        const audio = audioRef.current;
+
+        if (audio && !song?.url) {
+            audio.pause();
+            audio.removeAttribute('src');
+            audio.load();
+        }
+    }, [song?.url]);
 
     async function togglePlay() {
         const audio = audioRef.current;
