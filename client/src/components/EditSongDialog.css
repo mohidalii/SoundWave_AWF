@@ -1,0 +1,107 @@
+.sw-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.sw-dialog {
+    background-color: #202020;
+    color: white;
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.sw-dialog h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+    color: white;
+}
+
+.sw-dialog label {
+    color: #b3b3b3;
+    font-size: 14px;
+    margin: 10px 0 6px;
+}
+
+.sw-dialog input,
+.sw-dialog select {
+    background-color: #303030;
+    color: white;
+    border: 1px solid #404040;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+}
+
+.sw-dialog input:focus,
+.sw-dialog select:focus {
+    outline: none;
+    border-color: #1ed760;
+}
+
+.sw-dialog-error {
+    color: #ff7777;
+    font-size: 14px;
+    margin: 12px 0 0;
+}
+
+.sw-dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.sw-dialog-buttons button {
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sw-dialog-cancel {
+    background-color: #404040;
+    color: white;
+}
+
+.sw-dialog-cancel:hover {
+    background-color: #505050;
+}
+
+.sw-dialog-save {
+    background-color: #1ed760;
+    color: black;
+}
+
+.sw-dialog-save:hover {
+    background-color: #3be477;
+}
+
+.sw-dialog-save:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Small phones: buttons take the full width */
+@media (max-width: 400px) {
+    .sw-dialog {
+        padding: 18px;
+    }
+
+    .sw-dialog-buttons button {
+        flex: 1;
+    }
+}

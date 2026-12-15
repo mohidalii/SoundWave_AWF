@@ -2,13 +2,26 @@ import { useState, useEffect } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import Navbar from '../components/navbar.jsx';
 import Songcard from '../components/songcard.jsx';
+import EditSongDialog from '../components/EditSongDialog.jsx';
 import './Home.css';
 import { API_URL } from '../config.js';
+
+// Gets the logged-in user's id (saved at login) as text, or '' if missing
+function getCurrentUserId() {
+    try {
+        const user = JSON.parse(localStorage.getItem('user'));
+        return user?.id ? String(user.id) : '';
+    } catch {
+        return '';
+    }
+}
 
 function Home() {
     const { selectedSong, setSelectedSong, favourites, toggleFavourite } = useOutletContext();
     const [searchQuery, setSearchQuery] = useState('');
     const [songs, setSongs] = useState([]);
+    const [editingSong, setEditingSong] = useState(null);
+    const [currentUserId] = useState(getCurrentUserId);
 
     useEffect(() => {
     async function loadSongs() {
@@ -30,8 +43,10 @@ function Home() {
                 id: Number(song.id),
                 title: song.title,
                 artist: song.artist,
+                genre: song.genre,
                 url: API_URL + song.url,
-                cover: song.cover ? API_URL + song.cover : ''
+                cover: song.cover ? API_URL + song.cover : '',
+                uploadedBy: song.uploadedBy ? String(song.uploadedBy) : ''
             }));
 
             setSongs(loadedSongs);
@@ -60,6 +75,62 @@ function Home() {
         favourites.includes(song.id)
     );
 
+    // After saving the edit form, show the new details without reloading the page
+    function handleSongSaved(updated) {
+        function applyChanges(song) {
+            return {
+                ...song,
+                title: updated.title,
+                artist: updated.artist,
+                genre: updated.genre
+            };
+        }
+
+        setSongs((previous) =>
+            previous.map((song) => (song.id === Number(updated.id) ? applyChanges(song) : song))
+        );
+
+        if (selectedSong?.id === Number(updated.id)) {
+            setSelectedSong(applyChanges(selectedSong));
+        }
+
+        setEditingSong(null);
+    }
+
+    async function handleDeleteSong(song) {
+        if (!window.confirm(`Delete "${song.title}"? This cannot be undone.`)) {
+            return;
+        }
+
+        try {
+            const res = await fetch(API_URL + '/songs/' + song.id, {
+                method: 'DELETE',
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem('token')}`
+                }
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                alert(data.error || 'Could not delete the song.');
+                return;
+            }
+
+            setSongs((previous) => previous.filter((item) => item.id !== song.id));
+
+            if (selectedSong?.id === song.id) {
+                setSelectedSong(null);
+            }
+
+            if (favourites.includes(song.id)) {
+                toggleFavourite(song.id);
+            }
+        } catch {
+            alert('Could not reach the server.');
+        }
+    }
+
     function renderSongCard(song) {
         return (
             <Songcard
@@ -69,6 +140,9 @@ function Home() {
                 isSelected={selectedSong?.id === song.id}
                 isFavourite={favourites.includes(song.id)}
                 onToggleFavourite={toggleFavourite}
+                canEdit={currentUserId !== '' && song.uploadedBy === currentUserId}
+                onEdit={setEditingSong}
+                onDelete={handleDeleteSong}
             />
         );
     }
@@ -175,6 +249,14 @@ function Home() {
                     </section>
                 )}
             </main>
+
+            {editingSong && (
+                <EditSongDialog
+                    song={editingSong}
+                    onClose={() => setEditingSong(null)}
+                    onSaved={handleSongSaved}
+                />
+            )}
         </div>
     );
 }

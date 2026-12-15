@@ -58,6 +58,7 @@ CREATE TABLE songs (
     duration_sec INT NOT NULL CONSTRAINT CK_songs_duration CHECK (duration_sec > 0),
     audio_url NVARCHAR(500)  NOT NULL,    
     track_number INT NOT NULL,
+    uploadedBy BIGINT NULL CONSTRAINT FK_songs_uploader REFERENCES users(UserID),
     CONSTRAINT UQ_songs_album_track UNIQUE (albumID, track_number)
 );
 
@@ -105,3 +106,5 @@ GO
 ALTER ROLE db_datareader ADD MEMBER Sounder;
 ALTER ROLE db_datawriter ADD MEMBER Sounder;
 GO
+
+SELECT title, uploadedBy FROM songs;

@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef } from 'react';
 import './songcard.css';
 
 function Songcard({
@@ -5,8 +6,30 @@ function Songcard({
     onSelect,
     isSelected,
     isFavourite,
-    onToggleFavourite
+    onToggleFavourite,
+    canEdit,
+    onEdit,
+    onDelete
 }) {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const menuRef = useRef(null);
+
+    // Close the ⋯ menu when clicking anywhere outside it
+    useEffect(() => {
+        if (!menuOpen) {
+            return;
+        }
+
+        function handleClick(event) {
+            if (menuRef.current && !menuRef.current.contains(event.target)) {
+                setMenuOpen(false);
+            }
+        }
+
+        document.addEventListener('mousedown', handleClick);
+        return () => document.removeEventListener('mousedown', handleClick);
+    }, [menuOpen]);
+
     return (
         <div
             className={`sw-song-card ${
@@ -51,7 +74,48 @@ function Songcard({
                 >
                     {isFavourite ? '♥' : '♡'}
                 </button>
+
+                {/* The ⋯ menu only shows on songs this user uploaded */}
+                {canEdit && (
+                    <div className="sw-card-menu" ref={menuRef}>
+                        <button
+                            className="sw-card-menu-button"
+                            onClick={() => setMenuOpen(!menuOpen)}
+                            aria-label={`More options for ${song.title}`}
+                            aria-haspopup="menu"
+                            aria-expanded={menuOpen}
+                            title="More options"
+                        >
+                            ⋯
+                        </button>
+
+                        {menuOpen && (
+                            <div className="sw-card-menu-list" role="menu">
+                                <button
+                                    role="menuitem"
+                                    onClick={() => {
+                                        setMenuOpen(false);
+                                        onEdit(song);
+                                    }}
+                                >
+                                    Edit
+                                </button>
+                                <button
+                                    role="menuitem"
+                                    className="sw-card-menu-delete"
+                                    onClick={() => {
+                                        setMenuOpen(false);
+                                        onDelete(song);
+                                    }}
+                                >
+                                    Delete
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                )}
             </div>
+
         </div>
     );
 }
