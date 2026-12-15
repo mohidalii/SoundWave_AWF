@@ -101,6 +101,18 @@ describe('POST /signup', () => {
   });
 
   // very long passwords get an error reply instead of leaving the request hanging
+  it('rejects a password made of 8 spaces', async () => {
+    const res = await request(app).post('/signup').send({
+      username: 'tester',
+      email: 'tester@example.com',
+      password: '        ',
+    });
+
+    expect(res.status).toBe(400);
+    expect(createUser).not.toHaveBeenCalled();
+  });
+
+  // Purpose: very long passwords get an error reply instead of leaving the request hanging
   it('rejects a password longer than 72 bytes', async () => {
     const res = await request(app)
       .post('/signup')

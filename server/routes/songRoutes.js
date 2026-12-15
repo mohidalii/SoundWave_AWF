@@ -3,7 +3,7 @@ import multer from 'multer';
 import path from 'path';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
-import { listSongs, addSong } from '../controllers/songController.js';
+import { listSongs, addSong, editSong, removeSong } from '../controllers/songController.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const uploadFolder = fileURLToPath(new URL('../uploads/', import.meta.url));
@@ -51,5 +51,7 @@ const router = Router();
 
 router.get('/songs', requireAuth, listSongs);
 router.post('/songs', requireAuth, uploadFiles, addSong);
+router.put('/songs/:id', requireAuth, editSong);
+router.delete('/songs/:id', requireAuth, removeSong);
 
 export default router;
