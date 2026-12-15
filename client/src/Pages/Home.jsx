@@ -10,6 +10,7 @@ import { API_URL } from '../config.js';
 function getCurrentUserId() {
     try {
         const user = JSON.parse(localStorage.getItem('user'));
+
         return user?.id ? String(user.id) : '';
     } catch {
         return '';
@@ -17,58 +18,67 @@ function getCurrentUserId() {
 }
 
 function Home() {
-    const { selectedSong, setSelectedSong, favourites, toggleFavourite } = useOutletContext();
+    const {
+        selectedSong,
+        setSelectedSong,
+        favourites,
+        toggleFavourite,
+        forgetFavourite
+    } = useOutletContext();
+
     const [searchQuery, setSearchQuery] = useState('');
     const [songs, setSongs] = useState([]);
     const [editingSong, setEditingSong] = useState(null);
     const [currentUserId] = useState(getCurrentUserId);
 
     useEffect(() => {
-    async function loadSongs() {
-        try {
-            const res = await fetch(API_URL + '/songs', {
-                headers: {
-                    Authorization: `Bearer ${localStorage.getItem('token')}`
+        async function loadSongs() {
+            try {
+                const res = await fetch(API_URL + '/songs', {
+                    headers: {
+                        Authorization: `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    console.error(data.error);
+                    return;
                 }
-            });
 
-            const data = await res.json();
+                const loadedSongs = data.map((song) => ({
+                    id: String(song.id),
+                    title: song.title,
+                    artist: song.artist,
+                    genre: song.genre,
+                    url: API_URL + song.url,
+                    cover: song.cover ? API_URL + song.cover : '',
+                    uploadedBy: song.uploadedBy ? String(song.uploadedBy) : ''
+                }));
 
-            if (!res.ok) {
-                console.error(data.error);
-                return;
+                setSongs(loadedSongs);
+            } catch (error) {
+                console.error(error);
             }
-
-            const loadedSongs = data.map((song) => ({
-                id: Number(song.id),
-                title: song.title,
-                artist: song.artist,
-                genre: song.genre,
-                url: API_URL + song.url,
-                cover: song.cover ? API_URL + song.cover : '',
-                uploadedBy: song.uploadedBy ? String(song.uploadedBy) : ''
-            }));
-
-            setSongs(loadedSongs);
-        } catch (error) {
-            console.error(error);
         }
-    }
 
-    loadSongs();
+        loadSongs();
     }, []);
 
     const searchWords = searchQuery
-    .toLowerCase()
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word !== '');
+        .toLowerCase()
+        .split(/[^\p{L}\p{N}]+/u)
+        .filter((word) => word !== '');
 
     const filteredSongs = songs.filter((song) => {
         const songWords = `${song.title} ${song.artist}`
             .toLowerCase()
             .split(/[^\p{L}\p{N}]+/u);
 
-        return searchWords.every((word) => songWords.includes(word));
+        return searchWords.every((word) =>
+            songWords.includes(word)
+        );
     });
 
     const favouriteSongs = songs.filter((song) =>
@@ -87,10 +97,14 @@ function Home() {
         }
 
         setSongs((previous) =>
-            previous.map((song) => (song.id === Number(updated.id) ? applyChanges(song) : song))
+            previous.map((song) =>
+                song.id === String(updated.id)
+                    ? applyChanges(song)
+                    : song
+            )
         );
 
-        if (selectedSong?.id === Number(updated.id)) {
+        if (selectedSong?.id === String(updated.id)) {
             setSelectedSong(applyChanges(selectedSong));
         }
 
@@ -117,15 +131,16 @@ function Home() {
                 return;
             }
 
-            setSongs((previous) => previous.filter((item) => item.id !== song.id));
+            setSongs((previous) =>
+                previous.filter((item) => item.id !== song.id)
+            );
 
             if (selectedSong?.id === song.id) {
                 setSelectedSong(null);
             }
 
-            if (favourites.includes(song.id)) {
-                toggleFavourite(song.id);
-            }
+            // SQL Server removes likes automatically when a song is deleted.
+            forgetFavourite(song.id);
         } catch {
             alert('Could not reach the server.');
         }
@@ -140,7 +155,10 @@ function Home() {
                 isSelected={selectedSong?.id === song.id}
                 isFavourite={favourites.includes(song.id)}
                 onToggleFavourite={toggleFavourite}
-                canEdit={currentUserId !== '' && song.uploadedBy === currentUserId}
+                canEdit={
+                    currentUserId !== '' &&
+                    song.uploadedBy === currentUserId
+                }
                 onEdit={setEditingSong}
                 onDelete={handleDeleteSong}
             />
@@ -165,9 +183,7 @@ function Home() {
                         placeholder="Search songs or artists..."
                         aria-label="Search songs or artists"
                         value={searchQuery}
-                        onChange={(event) =>
-                            setSearchQuery(event.target.value)
-                        }
+                        onChange={(event) => setSearchQuery(event.target.value)}
                     />
 
                     {searchQuery && (
@@ -190,9 +206,7 @@ function Home() {
 
                         <span>
                             {filteredSongs.length}{' '}
-                            {filteredSongs.length === 1
-                                ? 'song'
-                                : 'songs'}
+                            {filteredSongs.length === 1 ? 'song' : 'songs'}
                         </span>
                     </div>
 
@@ -205,13 +219,10 @@ function Home() {
                             <h3>No songs found</h3>
 
                             <p>
-                                Try searching for a different song
-                                or artist.
+                                Try searching for a different song or artist.
                             </p>
 
-                            <button
-                                onClick={() => setSearchQuery('')}
-                            >
+                            <button onClick={() => setSearchQuery('')}>
                                 Clear Search
                             </button>
                         </div>
@@ -225,9 +236,7 @@ function Home() {
 
                             <span>
                                 {favouriteSongs.length}{' '}
-                                {favouriteSongs.length === 1
-                                    ? 'song'
-                                    : 'songs'}
+                                {favouriteSongs.length === 1 ? 'song' : 'songs'}
                             </span>
                         </div>
 
@@ -238,11 +247,11 @@ function Home() {
                         ) : (
                             <div className="sw-empty-favourites">
                                 <span>♡</span>
+
                                 <h3>No favourite songs yet</h3>
 
                                 <p>
-                                    Click the heart on any song
-                                    to add it to your favourites.
+                                    Click the heart on any song to add it to your favourites.
                                 </p>
                             </div>
                         )}
@@ -260,4 +269,5 @@ function Home() {
         </div>
     );
 }
+
 export default Home;
