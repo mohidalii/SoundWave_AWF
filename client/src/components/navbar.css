@@ -1,0 +1,83 @@
+.sw-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #121212;
+    color: white;
+    padding: 15px 25px;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sw-navbar-left,
+.sw-navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.sw-logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sw-logo img {
+    width: 24px;
+    height: 24px;
+}
+
+.sw-menu-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.sw-navbar-right a {
+    color: white;
+    text-decoration: none;
+}
+
+.sw-side-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 220px;
+    background-color: #181818;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    gap: 10px;
+    z-index: 1000;
+    border-radius: 0 0 8px 0;
+}
+
+.sw-side-menu a,
+.sw-side-menu button {
+    color: white;
+    background: none;
+    border: none;
+    text-decoration: none;
+    text-align: left;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.sw-side-menu a:hover,
+.sw-side-menu button:hover {
+    background-color: #333333;
+}
+
+.sw-side-menu button {
+    color: #ff6666;
+}

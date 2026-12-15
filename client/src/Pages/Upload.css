@@ -1,0 +1,332 @@
+/* Global layout overrides */
+
+body:has(.sw-upload-page) {
+    display: block;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+#root:has(.sw-upload-page) {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+/* Upload page layout */
+
+.sw-upload-page {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #16171b;
+    color: white;
+    box-sizing: border-box;
+}
+
+.sw-upload-page .sw-navbar {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.sw-upload-page .sw-upload-container {
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 30px 60px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.sw-upload-container h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+.sw-upload-subtitle {
+    color: #b3b3b3;
+    font-size: 16px;
+    margin: 0 0 30px;
+}
+
+/* Upload form */
+
+.sw-upload-page .sw-upload-form {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background-color: #202020;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.sw-upload-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.sw-upload-icon {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background-color: #404040;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+.sw-upload-heading h2 {
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.sw-upload-heading p {
+    color: #b3b3b3;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Form fields */
+
+.sw-upload-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.sw-upload-field label {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+}
+
+.sw-upload-field input[type="text"],
+.sw-upload-field select {
+    display: block;
+    width: 100%;
+    max-width: none;
+    padding: 15px 18px;
+    border: 1px solid #404040;
+    border-radius: 8px;
+    background-color: #303030;
+    color: white;
+    font-size: 16px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.sw-upload-field input:focus,
+.sw-upload-field select:focus {
+    border-color: #1ed760;
+}
+
+.sw-upload-field input::placeholder {
+    color: #a0a0a0;
+}
+
+/* File selection */
+
+.sw-file-area {
+    width: 100%;
+    border: 2px dashed #505050;
+    border-radius: 10px;
+    padding: 35px 20px;
+    text-align: center;
+    background-color: #252525;
+    box-sizing: border-box;
+}
+
+.sw-file-area.sw-file-dragging {
+    background-color: #3a3a3a;
+    border-color: #1ed760;
+}
+
+.sw-file-icon {
+    font-size: 45px;
+    color: #b3b3b3;
+}
+
+.sw-file-area h3 {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.sw-file-area p {
+    color: #b3b3b3;
+    font-size: 15px;
+}
+
+.sw-file-area input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto 0;
+    color: #b3b3b3;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.sw-file-area input::file-selector-button {
+    background-color: #404040;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.sw-file-area input::file-selector-button:hover {
+    background-color: #505050;
+}
+
+/* Audio preview */
+
+.sw-audio-preview {
+    width: 100%;
+    background-color: #303030;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+.sw-audio-preview h3 {
+    margin-top: 0;
+}
+
+.sw-audio-preview p {
+    color: #b3b3b3;
+    font-size: 15px;
+}
+
+.sw-audio-preview audio {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Validation messages */
+
+.sw-upload-error {
+    color: #ff7777;
+    font-size: 14px;
+}
+
+.sw-upload-success {
+    background-color: #183b25;
+    border: 1px solid #1ed760;
+    color: #a5efb9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Action buttons */
+
+.sw-upload-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.sw-reset-button,
+.sw-upload-button {
+    border: none;
+    border-radius: 25px;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sw-reset-button {
+    background-color: #404040;
+    color: white;
+}
+
+.sw-reset-button:hover {
+    background-color: #505050;
+}
+
+.sw-upload-button {
+    background-color: #1ed760;
+    color: black;
+}
+
+.sw-upload-button:hover {
+    background-color: #1fdf64;
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+    .sw-upload-page .sw-upload-container {
+        padding: 20px 20px 40px;
+    }
+
+    .sw-upload-page .sw-upload-form {
+        padding: 20px;
+    }
+
+    .sw-upload-container h1 {
+        font-size: 26px;
+    }
+
+    .sw-upload-heading {
+        gap: 15px;
+    }
+
+    .sw-upload-heading h2 {
+        font-size: 21px;
+    }
+
+    .sw-upload-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+
+    .sw-file-area {
+        padding: 25px 15px;
+    }
+
+    .sw-upload-actions {
+        flex-direction: column;
+    }
+
+    .sw-upload-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .sw-upload-page .sw-upload-container {
+        padding: 15px;
+    }
+
+    .sw-upload-page .sw-upload-form {
+        padding: 15px;
+    }
+}
+
+.sw-upload-page {
+    padding-bottom: 130px;
+}
